@@ -1,0 +1,234 @@
+/* ==== БАЗА (общие мелкие правки) ==== */
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+/* SVG (бак/система) не должен вылазить по ширине */
+svg {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ==== ДО 1200px ==== */
+
+@media (max-width: 1200px) {
+    /* немного уменьшим отступы, чтобы всё дышало */
+    .main-content {
+        padding: 30px 0;
+    }
+}
+
+/* ==== ДО 992px (планшеты, узкие ноуты) ==== */
+
+@media (max-width: 992px) {
+    /* ----- index.html ----- */
+
+    /* Дашборд: бак + сайдбар один под другим */
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .tank-section,
+    .sidebar {
+        width: 80vw;
+        align-items: center;
+        margin: auto;
+    }
+
+    /* Грид с инфо-карточками в одну колонку */
+    .info-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    /* ----- control.html ----- */
+
+    /* Сетка карточек управления – 2 или 1 в ряд */
+    .control-grid {
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 16px;
+    }
+
+    /* ----- charts.html ----- */
+
+    /* Графики – максимум 2 в ряд */
+    .charts-grid {
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 20px;
+    }
+}
+
+/* ==== ДО 768px (телефоны) ==== */
+@media (max-width: 768px) {
+    /* ----- ХЕДЕР НА ВСЕХ СТРАНИЦАХ ----- */
+    .site-header .container {
+        display: flex;
+        flex-direction: column;  /* лого сверху, меню ниже */
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 6px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .main-nav ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;   /* центрируем меню */
+        gap: 6px 16px;             /* аккуратные расстояния */
+    }
+
+    .main-nav li {
+        margin: 0;                 /* убираем лишние отступы слева */
+    }
+
+    .main-nav a {
+        padding: 4px 12px;
+        font-size: 14px;
+    }
+
+    /* ----- index.html ----- */
+    .log-section,
+    .info-section {
+        margin-top: 30px;
+    }
+
+    .parameter-card,
+    .gauge-container {
+        font-size: 14px;
+    }
+
+    /* ----- control.html ----- */
+    .mode-selector {
+        margin-bottom: 25px;
+    }
+
+    .control-panel {
+        padding: 20px;
+    }
+
+    .control-grid {
+        grid-template-columns: 1fr;
+        grid-template-columns: 1fr;
+    }
+
+
+    .chart-card {
+        padding: 16px;
+    }
+
+    .time-filter button {
+        padding: 8px 10px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 600px) {
+    .param-table {
+        font-size: 12px;
+    }
+
+    .param-table th,
+    .param-table td {
+        padding: 6px 4px;
+        white-space: normal; /* разрешаем перенос строк */
+    }
+}
+
+/* ==== ДО 480px (маленькие телефоны) ==== */
+
+@media (max-width: 480px) {
+    body {
+        font-size: 14px;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    h2 {
+        font-size: 1.25rem;
+    }
+
+    h3 {
+        font-size: 1.05rem;
+    }
+
+    .container {
+        padding: 0 12px;
+    }
+
+    /* ----- header ----- */
+    .main-nav a {
+        font-size: 13px;
+    }
+
+    /* ----- control.html: табы режима ----- */
+    .mode-selector {
+        flex-direction: column;
+        border-radius: 18px;
+        padding: 4px;
+    }
+
+    .mode-selector button {
+        width: 100%;
+        border-radius: 14px;
+        padding: 10px 12px;
+        font-size: 14px;
+    }
+
+    .status-display {
+        padding: 14px;
+    }
+
+    /* ----- charts.html ----- */
+    .chart-card canvas {
+        max-height: 260px;
+    }
+}
+
+/* ==== Фикс для страницы с графиками ==== */
+
+/* Канвас не должен быть шире карточки */
+.chart-card canvas {
+    display: block;
+    max-width: 100% !important;
+    height: auto;
+}
+
+/* Подстрахуем, чтобы ничего не вылезало по горизонтали */
+@media (max-width: 768px) {
+    body {
+        overflow-x: hidden;
+    }
+
+    .charts-grid {
+        /* max-width: 80vw; */
+        /* max-width: 150px; */
+        margin: 0;
+        margin: auto;
+    }
+
+    .param-table {
+        width: 80vw;
+    }
+
+    .chart-card {
+        overflow-x: hidden;
+        max-width: 79vw;
+    }
+
+    #ecChart, #phChart, #tdsChart, #tempChart {
+        margin: auto;
+    }
+}

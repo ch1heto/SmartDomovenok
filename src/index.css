@@ -1,0 +1,4 @@
+@import "tailwindcss";
+@import "./styles/legacy.base.css";
+@import "./styles/legacy.nav.css";
+@import "./styles/legacy.responsive.css";
